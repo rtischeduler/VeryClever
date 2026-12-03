@@ -1,7 +1,10 @@
 # VeryClever
 
-Crawler workspace for `https://clever.com`.
+Mirror of the `https://clever.com` landing page.
 
-## Pulling the site
+- `index.html` is the page, served from `./`.
+- `wp-content/` and `wp-includes/` hold its CSS and scripts at the same paths the original uses, so `index.html` references them relatively.
+- Images, fonts and the Google Fonts / jsDelivr (select2) files still load from their original hosts.
+- The OneTrust cookie-consent scripts were removed, since they only work on clever.com.
 
-Run the `pull-clever` workflow (landing page plus its CSS and scripts only, max 60 fetches, 2 levels deep) (Actions tab, Run workflow). Inputs: start page (default `https://clever.com`), output folder (default `Site`), extra hosts to follow (cdn or api hosts). It saves every text file it can reach into `Site/files/<host>/...` and writes `Site/index.tsv` (status per URL), `Site/urls.txt` and `Site/endpoints.tsv` (API-looking strings found in scripts), then commits the result.
+The `pull-clever` workflow (Actions tab) can re-crawl the page into `Site/` if it needs refreshing.
