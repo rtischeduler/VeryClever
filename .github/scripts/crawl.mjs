@@ -5,12 +5,13 @@ import { createHash } from "node:crypto";
 const start = process.argv[2];
 const out_dir = process.argv[3];
 const extra_hosts = (process.argv[4] || "").split(",").map((s) => s.trim()).filter(Boolean);
-const MAX_FETCHES = 1500;
-const MAX_DEPTH = 5;
+const MAX_FETCHES = 60;
+const MAX_DEPTH = 2;
 const MAX_SAVE = 8 * 1024 * 1024;
 const WORKERS = 8;
 const BASE_HOSTS = ["clever.com"];
 const TEXTUAL = /(javascript|json|html|css|xml|text\/)/i;
+const ASSET_EXT = /\.(css|js|mjs)(\?|#|$)/i;
 const BINARY_EXT = /\.(wasm|data|bin|png|jpe?g|gif|webp|svg|woff2?|ttf|otf|ico|mp3|mp4|ogg|zip|br|gz)(\?|#|$)/i;
 const UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36";
 
@@ -138,6 +139,7 @@ async function visit(item) {
   if (depth >= MAX_DEPTH) return;
   for (const found of extract(text, response.url || url, url)) {
     note(found, url);
+    if (!ASSET_EXT.test(found)) continue;
     if (!seen.has(found)) queue.push({ url: found, depth: depth + 1, from: url });
   }
 }
