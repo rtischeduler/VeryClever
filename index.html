@@ -955,6 +955,7 @@ var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof H
   var AWAY = 'https://vocab.com';
   var TITLE = 'My learning | Vocab.com';
   var GUARD = '<script>window.name="classroomSession";window.addEventListener("beforeunload",function(e){if(window.__sgReloading)return;e.preventDefault();e.returnValue=""});<\/script>';
+  var ENABLE_BLOB = false; // set to true to make "For schools" open the blob: popup
   var page = null, blobUrl = null, pending = null, auto = true;
   function msg(show) { document.getElementById('launch-msg').style.display = show ? 'block' : 'none'; }
   async function pinned() {
@@ -1031,8 +1032,9 @@ var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof H
     var a = e.target.closest && e.target.closest('[data-launch]');
     if (!a) return;
     e.preventDefault();
-    auto = false;
     var kind = a.getAttribute('data-launch');
+    if (kind === 'blob' && !ENABLE_BLOB) return;
+    auto = false;
     if (!page) { pending = kind; return; }
     run(kind);
   }, true);
